@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-white;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(198, 255, 0, 0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(198, 255, 0, 0.04), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display uppercase tracking-wide;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-lime ring-offset-2 ring-offset-ink-950;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-800/80 shadow-card backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-lime/30;
+  }
+  .stage {
+    background-color: #0b0b0b;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      radial-gradient(circle at 50% 40%, rgba(198, 255, 0, 0.09), transparent 65%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+  }
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.25em] text-lime;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
